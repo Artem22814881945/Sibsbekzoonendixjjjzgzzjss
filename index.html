@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VORTEX CORE — Майнінг VTX (Реал)</title>
+  <style>
+    :root {
+      --bg: #070605;
+      --surface: #120f0a;
+      --surface-2: #1b150c;
+      --gold-1: #fff0a8;
+      --gold-2: #e5b34c;
+      --green-bright: #2ef58d;
+      --text: #f8f5ee;
+      --muted: #b7ad9a;
+      --danger: #ff6b6b;
+      --border: rgba(229, 179, 76, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #050505;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(229, 179, 76, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 62%, rgba(180, 120, 25, 0.16), transparent 60%),
+        linear-gradient(180deg, #090704 0%, #120d06 45%, #070604 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 78px;
+      overflow-x: hidden;
+      border-left: 1px solid rgba(229, 179, 76, 0.12);
+      border-right: 1px solid rgba(229, 179, 76, 0.12);
+    }
+
+    .top-header {
+      padding: 14px 16px 8px;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .user-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wallet-pill {
+      background: linear-gradient(180deg, #33b5f5, #1888c4);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(34, 158, 217, 0.35);
+      white-space: nowrap;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-real {
+      background: linear-gradient(180deg, #ffe27a, #c88a1e);
+      color: #191103;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-online {
+      background: rgba(20, 54, 36, 0.85);
+      border: 1px solid rgba(46, 245, 141, 0.35);
+      color: var(--green-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 8px var(--green-bright);
+    }
+
+    .sub-link {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-link span.real-tag {
+      color: var(--gold-2);
+      font-weight: 700;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 8px 16px 16px;
+      flex: 1;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .assets-banner {
+      margin: 6px auto 12px;
+      background: linear-gradient(180deg, rgba(25, 18, 8, 0.92), rgba(12, 9, 4, 0.95));
+      border: 1.5px solid var(--gold-2);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(229, 179, 76, 0.2), inset 0 0 12px rgba(229, 179, 76, 0.12);
+    }
+
+    .assets-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--gold-1);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .assets-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .assets-main .sep {
+      color: var(--gold-2);
+      margin: 0 6px;
+    }
+
+    .assets-usd {
+      font-size: 0.85rem;
+      color: var(--gold-1);
+      margin-top: 2px;
+    }
+
+    .pending-box {
+      background: linear-gradient(180deg, rgba(16, 48, 30, 0.92), rgba(9, 26, 17, 0.95));
+      border: 1.5px solid rgba(46, 245, 141, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .pending-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-bright);
+    }
+
+    .pending-sub {
+      font-size: 0.78rem;
+      color: #bcefd3;
+      text-align: right;
+    }
+
+    .coin-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .coin-ring {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      padding: 8px;
+      background: conic-gradient(from 0deg, #fff3b0, #b67b19, #ffe27a, #7c4d0b, #fff3b0);
+      box-shadow: 0 0 38px rgba(229, 179, 76, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coin-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4d350d, #1c1203 75%);
+      border: 2px solid rgba(255, 232, 145, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .coin-crown {
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    .coin-ticker {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff6c2, #dfa337);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .coin-sub {
+      font-size: 0.72rem;
+      color: var(--gold-1);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .energy-wrap {
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(16, 12, 6, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .energy-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .energy-track {
+      height: 12px;
+      background: #0c0905;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 179, 76, 0.35);
+    }
+
+    .energy-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c98618, #ffe584);
+      transition: width 0.25s linear;
+    }
+
+    .energy-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #fff0a8;
+      background: linear-gradient(180deg, #ffe37d, #c68416 65%, #8f5b08);
+      color: #191002;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(229, 179, 76, 0.38);
+      margin-bottom: 10px;
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary-gold {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-2);
+      background: var(--surface-2);
+      color: var(--gold-1);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .btn-secondary-gold:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-1);
+      margin-bottom: 8px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--gold-1);
+      margin-top: 8px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090704;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .hint-err {
+      font-size: 0.78rem;
+      color: var(--danger);
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+
+    .fee-box {
+      margin-top: 12px;
+      background: #140f07;
+      border: 1.5px solid var(--gold-2);
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+
+    .fee-box.open {
+      display: block;
+    }
+
+    .addr-code {
+      background: #070604;
+      border: 1px dashed var(--gold-2);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--gold-1);
+      margin: 6px 0 10px;
+    }
+
+    .verify-status {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--gold-1);
+      font-weight: 700;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .toast {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--green-bright);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 68px;
+      background: rgba(11, 9, 5, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-1);
+      background: radial-gradient(circle at 50% 100%, rgba(229, 179, 76, 0.22), transparent 75%);
+    }
+
+    .nav-icon {
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div>
+      <div class="top-header">
+        <div class="user-row">
+          <div class="user-name">Vortex Miner • Реал</div>
+          <button class="wallet-pill" onclick="switchTab('wallet')">Гаманець</button>
+        </div>
+        <div class="status-row">
+          <span class="badge-real">РЕАЛ</span>
+          <span class="badge-online"><span class="dot-green"></span>ONLINE</span>
+        </div>
+        <div class="sub-link">
+          <span class="real-tag">РЕАЛ</span> • 2 год фарму = 2000$ (20000 VTX)
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 1: MINE -->
+      <section class="tab-content active" id="tab-mine">
+        <div class="assets-banner">
+          <div class="assets-label">ASSETS</div>
+          <div class="assets-main">
+            <span id="vtxBalanceText">0.00</span>
+            <span class="sep">|</span>
+            <span>VTX</span>
+          </div>
+          <div class="assets-usd">
+            Баланс VTX в еквіваленті: <strong id="vtxAsUsdText">0.00$</strong> • USDT: <strong id="usdtBalanceShort">0.00$</strong>
+          </div>
+        </div>
+
+        <div class="pending-box">
+          <div>
+            <div style="font-size:0.72rem; color:#9cd8b8;">Накопичено до клейму</div>
+            <div class="pending-amount" id="claimableVtxText">+0.00 VTX</div>
+          </div>
+          <div class="pending-sub">
+            <div><strong id="claimableUsdText">0.00$</strong></div>
+            <div id="farmStateLabel">Очікує запуску</div>
+          </div>
+        </div>
+
+        <div class="coin-stage">
+          <div class="coin-ring">
+            <div class="coin-inner">
+              <div class="coin-crown">👑</div>
+              <div class="coin-ticker">VTX</div>
+              <div class="coin-sub">VORTEX CORE</div>
+            </div>
+          </div>
+
+          <div class="energy-wrap">
+            <div class="energy-top">
+              <span>⚡ Цикл майнінгу (2 год)</span>
+              <span id="progressPctText">0.0%</span>
+            </div>
+            <div class="energy-track">
+              <div class="energy-fill" id="progressFill"></div>
+            </div>
+            <div class="energy-bottom">
+              <span>Нагорода циклу: 2000$</span>
+              <span>Залишилось: <strong id="timerText">02:00:00</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-gold" id="claimBtn">CLAIM</button>
+        <button class="btn-secondary-gold" id="startFarmBtn">Запустити фарм (2 год / 2000$)</button>
+        <div class="toast" id="mineToast"></div>
+      </section>
+
+      <!-- ВКЛАДКА 2: ГАМАНЕЦЬ -->
+      <section class="tab-content" id="tab-wallet">
+        <div class="card">
+          <div class="card-title">💼 Гаманець VORTEX CORE (Реал)</div>
+          <div class="row-between">
+            <span class="muted">Баланс токенів:</span>
+            <strong><span id="walletVtxBalance">0.00</span> VTX</strong>
+          </div>
+          <div class="row-between">
+            <span class="muted">Баланс USDT:</span>
+            <strong><span id="walletUsdtBalance">0.00</span> USDT</strong>
+          </div>
+          <div class="row-between">
+            <span class="muted">Курс обміну:</span>
+            <span>10 VTX = 1.00 USDT</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔄 Перевести VTX у USDT</div>
+          <label class="field-label" for="convertInput">Сума VTX для переведення</label>
+          <input type="number" id="convertInput" min="0" step="0.01" placeholder="Наприклад: 1000" />
+          <div class="row-between" style="font-size:0.84rem; margin-bottom:10px;">
+            <span class="muted">Отримаєте:</span>
+            <strong><span id="convertPreviewUsdt">0.00</span> USDT</strong>
+          </div>
+          <button class="btn-secondary-gold" id="convertBtn" style="margin-bottom:0;">Перевести в USDT</button>
+          <div class="toast" id="walletToast"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💸 Вивід USDT (мін. 50 USDT)</div>
+
+          <label class="field-label" for="withdrawAddrInput">Адреса BEP-20 USDT (отримувач)</label>
+          <input
+            type="text"
+            id="withdrawAddrInput"
+            placeholder="0x..."
+            autocomplete="off"
+          />
+
+          <label class="field-label" for="withdrawAmountInput">Сума виводу (USDT, мінімум 50)</label>
+          <input
+            type="number"
+            id="withdrawAmountInput"
+            min="50"
+            step="0.01"
+            placeholder="Мінімум 50.00"
+          />
+
+          <div class="row-between" style="font-size:0.84rem; margin-bottom:6px;">
+            <span class="muted">Комісія:</span>
+            <strong style="color:var(--gold-1);"><span id="withdrawFeePreview">0.00</span> USDT</strong>
+          </div>
+
+          <div class="hint-err" id="withdrawValidationHint"></div>
+
+          <button class="btn-gold" id="withdrawSubmitBtn" disabled>Вивести</button>
+
+          <div class="fee-box" id="feeBox">
+            <div class="muted" style="font-size:0.8rem;">
+              Адреса поповнення (USDT BEP-20):
+            </div>
+            <div class="addr-code" id="bep20FeeAddrText"></div>
+
+            <div class="row-between" style="font-size:0.9rem; margin-bottom:10px;">
+              <span class="muted">Скинути комісію:</span>
+              <strong style="color:var(--gold-1); font-size:1rem;"><span id="summaryFeeAmount">0.00</span> USDT</strong>
+            </div>
+
+            <button class="btn-secondary-gold" id="verifyPaymentBtn" style="margin-bottom:0;">
+              Перевірити
+            </button>
+            <div class="verify-status" id="verifyStatusText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 3: TASKS -->
+      <section class="tab-content" id="tab-tasks">
+        <div class="card">
+          <div class="card-title">📋 Завдання (Реал)</div>
+          <div class="row-between">
+            <span>2-годинний цикл майнінгу VTX</span>
+            <span style="color:var(--gold-2); font-weight:700;">2000$ / цикл</span>
+          </div>
+          <div class="row-between">
+            <span>Клейм під час активного таймера</span>
+            <span style="color:var(--green-bright); font-weight:700;">Без зупинки</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 4: MINERS -->
+      <section class="tab-content" id="tab-miners">
+        <div class="card">
+          <div class="card-title">⚡ Майнер VORTEX-X2</div>
+          <div class="muted" style="font-size:0.85rem;">
+            Швидкість: 1000$/год (2000$ за 2 години). Клеймити можна у будь-який момент і скільки завгодно разів, таймер йде до кінця.
+          </div>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 5: FRIENDS -->
+      <section class="tab-content" id="tab-friends">
+        <div class="card">
+          <div class="card-title">👥 Реферальна мережа</div>
+          <div class="muted" style="font-size:0.85rem;">
+            Запрошуйте учасників до VORTEX CORE (Реал) та відстежуйте активність.
+          </div>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 6: PROFILE -->
+      <section class="tab-content" id="tab-profile">
+        <div class="card">
+          <div class="card-title">👤 Профіль</div>
+          <div class="row-between">
+            <span class="muted">Режим:</span>
+            <strong style="color:var(--gold-2);">Реал</strong>
+          </div>
+          <div class="row-between">
+            <span class="muted">Токен:</span>
+            <strong>VTX</strong>
+          </div>
+          <div class="row-between">
+            <span class="muted">Мережа комісії виводу:</span>
+            <strong>USDT (BEP-20)</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="mine" onclick="switchTab('mine')">
+        <span class="nav-icon">⛏️</span>
+        <span>Mine</span>
+      </button>
+      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
+        <span class="nav-icon">👛</span>
+        <span>Гаманець</span>
+      </button>
+      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
+        <span class="nav-icon">💼</span>
+        <span>Tasks</span>
+      </button>
+      <button class="nav-btn" data-tab="miners" onclick="switchTab('miners')">
+        <span class="nav-icon">⚡</span>
+        <span>Miners</span>
+      </button>
+      <button class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
+        <span class="nav-icon">👥</span>
+        <span>Friends</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ВВЕДІТЬ СЮДИ ВАШУ АДРЕСУ ПОПОВНЕННЯ USDT (BEP-20) ДЛЯ КОМІСІЇ
+    // =========================================================================
+    const USDT_BEP20_ADDRESS = "0x53E73f56EF7b2e78fFe5D29627b2EFbDB4371eeF";
+
+    const FARM_DURATION_SEC = 2 * 60 * 60;
+    const CYCLE_REWARD_USD = 2000.0;
+    const VTX_PER_USD = 10.0;
+    const CYCLE_REWARD_VTX = CYCLE_REWARD_USD * VTX_PER_USD;
+    const VTX_PER_SEC = CYCLE_REWARD_VTX / FARM_DURATION_SEC;
+
+    const VTX_TO_USDT_RATE = 0.1;
+    const MIN_WITHDRAW_USDT = 50.0;
+
+    let currentOrderFee = 0.0;
+
+    const STORAGE_KEY = "vortex_core_real_ui_v6";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        vtxBalance: 0.0,
+        usdtBalance: 0.0,
+        activeCycle: false,
+        cycleStartMs: 0,
+        claimedVtxInCycle: 0.0
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const rem = String(s % 60).padStart(2, "0");
+      return `${h}:${m}:${rem}`;
+    }
+
+    function calculateWithdrawFee(amount) {
+      if (Number.isNaN(amount) || amount < MIN_WITHDRAW_USDT) return 0.0;
+      if (amount < 500.0) {
+        const fee = 5.0 + ((amount - 50.0) / 450.0) * 145.0;
+        return Number(fee.toFixed(2));
+      }
+      return Number((amount * 0.30).toFixed(2));
+    }
+
+    function getFarmState(nowMs = Date.now()) {
+      if (!state.activeCycle || !state.cycleStartMs) {
+        return {
+          status: "Очікує запуску",
+          canStart: true,
+          remainingSec: FARM_DURATION_SEC,
+          progressPct: 0,
+          claimableVtx: 0,
+          claimableUsd: 0
+        };
+      }
+
+      const elapsedSec = Math.max(0, (nowMs - state.cycleStartMs) / 1000);
+      const isFinished = elapsedSec >= FARM_DURATION_SEC;
+      const effectiveSec = Math.min(elapsedSec, FARM_DURATION_SEC);
+      const remainingSec = Math.max(0, FARM_DURATION_SEC - elapsedSec);
+      const progressPct = (effectiveSec / FARM_DURATION_SEC) * 100;
+
+      const earnedVtx = effectiveSec * VTX_PER_SEC;
+      const claimableVtx = Math.max(0, Number((earnedVtx - state.claimedVtxInCycle).toFixed(2)));
+      const claimableUsd = Number((claimableVtx / VTX_PER_USD).toFixed(2));
+
+      return {
+        status: isFinished ? "Цикл завершено" : "Активний фарм",
+        canStart: isFinished,
+        remainingSec,
+        progressPct,
+        claimableVtx,
+        claimableUsd
+      };
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-content").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add("active");
+
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+    }
+
+    function isValidBep20Address(addr) {
+      return /^0x[a-fA-F0-9]{40}$/.test(addr.trim());
+    }
+
+    function updateWithdrawButtonState() {
+      const addrEl = document.getElementById("withdrawAddrInput");
+      const amtEl = document.getElementById("withdrawAmountInput");
+      const btnEl = document.getElementById("withdrawSubmitBtn");
+      const hintEl = document.getElementById("withdrawValidationHint");
+      const feePreviewEl = document.getElementById("withdrawFeePreview");
+
+      const addr = addrEl.value.trim();
+      const amount = parseFloat(amtEl.value);
+
+      const calculatedFee = calculateWithdrawFee(amount);
+      feePreviewEl.textContent = calculatedFee.toFixed(2);
+
+      const addrOk = isValidBep20Address(addr);
+      const amountOk =
+        !Number.isNaN(amount) &&
+        amount >= MIN_WITHDRAW_USDT &&
+        amount <= state.usdtBalance;
+
+      if (!addr && (!amtEl.value || Number.isNaN(amount) || amount <= 0)) {
+        hintEl.textContent = "";
+      } else if (addr && !addrOk) {
+        hintEl.textContent = "Введіть коректну адресу BEP-20 (0x... та 40 hex-символів).";
+      } else if (amtEl.value && (Number.isNaN(amount) || amount < MIN_WITHDRAW_USDT)) {
+        hintEl.textContent = `Мінімум для виводу — ${MIN_WITHDRAW_USDT.toFixed(2)} USDT.`;
+      } else if (!Number.isNaN(amount) && amount > state.usdtBalance) {
+        hintEl.textContent = `Недостатньо USDT (доступно ${state.usdtBalance.toFixed(2)} USDT).`;
+      } else {
+        hintEl.textContent = "";
+      }
+
+      btnEl.disabled = !(addrOk && amountOk);
+    }
+
+    function render() {
+      const farm = getFarmState();
+      const vtxAsUsd = state.vtxBalance / VTX_PER_USD;
+
+      document.getElementById("vtxBalanceText").textContent = state.vtxBalance.toFixed(2);
+      document.getElementById("vtxAsUsdText").textContent = `${vtxAsUsd.toFixed(2)}$`;
+      document.getElementById("usdtBalanceShort").textContent = `${state.usdtBalance.toFixed(2)}$`;
+
+      document.getElementById("claimableVtxText").textContent = `+${farm.claimableVtx.toFixed(2)} VTX`;
+      document.getElementById("claimableUsdText").textContent = `${farm.claimableUsd.toFixed(2)}$`;
+      document.getElementById("farmStateLabel").textContent = farm.status;
+
+      document.getElementById("progressPctText").textContent = `${farm.progressPct.toFixed(1)}%`;
+      document.getElementById("progressFill").style.width = `${farm.progressPct.toFixed(1)}%`;
+      document.getElementById("timerText").textContent = formatTimer(farm.remainingSec);
+
+      const startBtn = document.getElementById("startFarmBtn");
+      startBtn.disabled = !farm.canStart;
+      startBtn.textContent = farm.canStart
+        ? "Запустити фарм (2 год / 2000$)"
+        : "Фарм триває (таймер іде)";
+
+      const claimBtn = document.getElementById("claimBtn");
+      claimBtn.disabled = farm.claimableVtx <= 0;
+      claimBtn.textContent = farm.claimableVtx > 0
+        ? `CLAIM (+${farm.claimableVtx.toFixed(2)} VTX)`
+        : "CLAIM";
+
+      document.getElementById("walletVtxBalance").textContent = state.vtxBalance.toFixed(2);
+      document.getElementById("walletUsdtBalance").textContent = state.usdtBalance.toFixed(2);
+      document.getElementById("bep20FeeAddrText").textContent = USDT_BEP20_ADDRESS;
+
+      const inputVal = parseFloat(document.getElementById("convertInput").value) || 0;
+      const previewUsdt = Math.max(0, inputVal) * VTX_TO_USDT_RATE;
+      document.getElementById("convertPreviewUsdt").textContent = previewUsdt.toFixed(2);
+
+      updateWithdrawButtonState();
+    }
+
+    document.getElementById("startFarmBtn").addEventListener("click", () => {
+      const farm = getFarmState();
+      if (!farm.canStart) return;
+
+      state.activeCycle = true;
+      state.cycleStartMs = Date.now();
+      state.claimedVtxInCycle = 0.0;
+      saveState();
+      render();
+      document.getElementById("mineToast").textContent = "Фарм на 2 години (2000$) запущено!";
+    });
+
+    document.getElementById("claimBtn").addEventListener("click", () => {
+      const farm = getFarmState();
+      if (farm.claimableVtx <= 0) return;
+
+      const amount = farm.claimableVtx;
+      state.vtxBalance = Number((state.vtxBalance + amount).toFixed(2));
+      state.claimedVtxInCycle = Number((state.claimedVtxInCycle + amount).toFixed(2));
+      saveState();
+      render();
+      document.getElementById("mineToast").textContent =
+        `Заклеймлено +${amount.toFixed(2)} VTX. Таймер іде далі.`;
+    });
+
+    document.getElementById("convertInput").addEventListener("input", render);
+
+    document.getElementById("convertBtn").addEventListener("click", () => {
+      const inputEl = document.getElementById("convertInput");
+      const vtxAmount = parseFloat(inputEl.value);
+
+      if (!vtxAmount || vtxAmount <= 0) {
+        document.getElementById("walletToast").textContent = "Введіть коректну суму VTX.";
+        return;
+      }
+      if (vtxAmount > state.vtxBalance) {
+        document.getElementById("walletToast").textContent = "Недостатньо VTX на балансі.";
+        return;
+      }
+
+      const receivedUsdt = Number((vtxAmount * VTX_TO_USDT_RATE).toFixed(2));
+      state.vtxBalance = Number((state.vtxBalance - vtxAmount).toFixed(2));
+      state.usdtBalance = Number((state.usdtBalance + receivedUsdt).toFixed(2));
+      inputEl.value = "";
+      saveState();
+      render();
+      document.getElementById("walletToast").textContent =
+        `Переведено ${vtxAmount.toFixed(2)} VTX -> +${receivedUsdt.toFixed(2)} USDT.`;
+    });
+
+    document.getElementById("withdrawAddrInput").addEventListener("input", updateWithdrawButtonState);
+    document.getElementById("withdrawAmountInput").addEventListener("input", updateWithdrawButtonState);
+
+    document.getElementById("withdrawSubmitBtn").addEventListener("click", () => {
+      const addr = document.getElementById("withdrawAddrInput").value.trim();
+      const amount = parseFloat(document.getElementById("withdrawAmountInput").value);
+      if (
+        !isValidBep20Address(addr) ||
+        Number.isNaN(amount) ||
+        amount < MIN_WITHDRAW_USDT ||
+        amount > state.usdtBalance
+      ) {
+        updateWithdrawButtonState();
+        return;
+      }
+
+      currentOrderFee = calculateWithdrawFee(amount);
+
+      document.getElementById("bep20FeeAddrText").textContent = USDT_BEP20_ADDRESS;
+      document.getElementById("summaryFeeAmount").textContent = currentOrderFee.toFixed(2);
+      document.getElementById("verifyPaymentBtn").textContent = "Перевірити";
+      document.getElementById("verifyStatusText").textContent = "";
+      document.getElementById("feeBox").classList.add("open");
+    });
+
+    document.getElementById("verifyPaymentBtn").addEventListener("click", () => {
+      document.getElementById("verifyPaymentBtn").textContent = "Перевіряємо";
+      document.getElementById("verifyStatusText").textContent = "Перевіряємо";
+    });
+
+    render();
+    setInterval(render, 250);
+  </script>
+</body>
+</html>
